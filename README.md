@@ -57,8 +57,20 @@ codec {BB.Estimator.Yolo.YoloX,
        colour: :rgb, mean: {123.675, 116.28, 103.53}, std: {58.395, 57.12, 57.375}}
 ```
 
+[Use a different YOLOX export](documentation/how-to/use-a-different-yolox-export.md)
+shows how to work out which conventions an export expects.
+
 ## Installation
 
 ```bash
 mix igniter.install bb_estimator_yolo
 ```
+
+## Documentation
+
+- [Use a different YOLOX export](https://hexdocs.pm/bb_estimator_yolo/use-a-different-yolox-export.html) -
+  matching the codec's input options to a conversion that isn't Megvii's
+- [Detect objects with a camera](https://hexdocs.pm/bb_estimator_object_detection/01-detect-objects-with-a-camera.html) -
+  the object detection tutorial, from a camera to published detections
+- [Write a detection codec](https://hexdocs.pm/bb_estimator_object_detection/write-a-detection-codec.html) -
+  for detectors these codecs can't run
