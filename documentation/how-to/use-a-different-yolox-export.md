@@ -15,7 +15,7 @@ It assumes you already have a detector running with Megvii's
 `yolox_nano.onnx`, as in the
 [object detection tutorial](https://hexdocs.pm/bb_estimator_object_detection/01-detect-objects-with-a-camera.html).
 
-## Know what the codec can't detect
+## What the codec reads automatically
 
 `YoloX` reads most of what it needs from the model when it loads, so you
 never configure these:
@@ -32,8 +32,9 @@ step included or a different YOLO generation's layout, fails to load with a
 `BB.Error.Invalid.Inference.CodecMismatch` that names the layout expected.
 `YoloX` can't run such a model.
 
-Nothing in the file says what was done to the pixels before training,
-though. These options describe that, and a wrong one produces no error, only
+## What you need to configure
+
+Nothing in the file says what was done to the pixels before training. These options describe that, and a wrong one produces no error, only
 weak or wrong detections:
 
 | Option | What it says | Megvii's default |

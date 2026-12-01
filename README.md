@@ -47,10 +47,12 @@ end
 A codec is only shipped once it has been run against a real artefact and
 produced the right boxes.
 
-The codec's defaults are Megvii's conventions (BGR, 0-255, letterboxed into
-the top left on grey 114). Other conversions of the same network differ, and
-say so in the model's `codec` options - PINTO's TFLite conversion takes RGB
-with ImageNet's normalisation:
+By default, the codec prepares images the way Megvii's exports expect: BGR
+pixels with values from 0 to 255, resized to keep their aspect ratio, placed
+at the top left, with the remaining space filled with grey (value 114). For
+other exports, set the model's `codec` options to match what they expect.
+PINTO's TFLite conversion, for example, takes RGB with ImageNet's
+normalisation:
 
 ```elixir
 codec {BB.Estimator.Yolo.YoloX,
