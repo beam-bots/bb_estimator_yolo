@@ -60,6 +60,9 @@ defmodule BB.Estimator.Yolo.MixProject do
       extras:
         ["README.md", "CHANGELOG.md"]
         |> Enum.concat(Path.wildcard("documentation/**/*.{md,livemd,cheatmd}")),
+      groups_for_extras: [
+        "How-to Guides": ~r/how-to\//
+      ],
       source_ref: "main",
       source_url: "https://github.com/beam-bots/bb_estimator_yolo"
     ]
@@ -79,7 +82,7 @@ defmodule BB.Estimator.Yolo.MixProject do
   defp deps do
     [
       {:bb, bb_dep("~> 0.34")},
-      {:bb_estimator_object_detection, bb_dep("~> 0.1", :bb_estimator_object_detection)},
+      {:bb_estimator_object_detection, bb_dep("~> 0.2", :bb_estimator_object_detection)},
       {:bb_inference, bb_dep("~> 0.1", :bb_inference)},
       {:nx, "~> 1.0"},
 
