@@ -82,7 +82,7 @@ defmodule BB.Estimator.Yolo.MixProject do
   defp deps do
     [
       {:bb, bb_dep("~> 0.34")},
-      {:bb_estimator_object_detection, bb_dep("~> 0.1", :bb_estimator_object_detection)},
+      {:bb_estimator_object_detection, bb_dep("~> 0.2", :bb_estimator_object_detection)},
       {:bb_inference, bb_dep("~> 0.1", :bb_inference)},
       {:nx, "~> 1.0"},
 
