@@ -82,12 +82,12 @@ defmodule BB.Estimator.Yolo.MixProject do
   defp deps do
     [
       {:bb, bb_dep("~> 0.34")},
-      {:bb_estimator_object_detection, bb_dep("~> 0.2", :bb_estimator_object_detection)},
-      {:bb_inference, bb_dep("~> 0.1", :bb_inference)},
+      {:bb_estimator_object_detection, bb_dep("~> 0.3", :bb_estimator_object_detection)},
+      {:bb_inference, bb_dep("~> 0.2.1", :bb_inference)},
       {:nx, "~> 1.0"},
 
       # The codecs are tested against the real artefacts they were written for.
-      test_only(:bb_inference_opencv, bb_dep("~> 0.1", :bb_inference_opencv)),
+      test_only(:bb_inference_opencv, bb_dep("~> 0.1.1", :bb_inference_opencv)),
 
       # dev/test
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

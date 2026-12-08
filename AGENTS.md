@@ -25,8 +25,8 @@ codec from this package, and `BB.Estimator.ObjectDetection` runs them.
 - **Dequantise lazily.** A quantised output is read value by value with
   `BB.Inference.Quantisation.value/5`; most rows fail on objectness, so most
   of the tensor is never converted.
-- **Image preparation is `BB.Estimator.ObjectDetection.Image`'s.** A codec
-  here only supplies its defaults.
+- **Image preparation is `BB.Inference.Image`'s,** carried out by the
+  model's runtime. A codec here only supplies its defaults.
 
 ## Testing notes
 

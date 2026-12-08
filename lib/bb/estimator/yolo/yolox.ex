@@ -39,16 +39,16 @@ defmodule BB.Estimator.Yolo.YoloX do
 
   ## Options
 
-  #{Spark.Options.docs(BB.Estimator.ObjectDetection.Image.options_schema(colour: :bgr, resize: :letterbox, pad: 114))}
+  #{Spark.Options.docs(BB.Inference.Image.options_schema(colour: :bgr, resize: :letterbox, pad: 114))}
   """
 
   @behaviour BB.Inference.ModelCodec
   @behaviour BB.Estimator.ObjectDetection.Codec
 
   alias BB.Estimator.ObjectDetection.Codec.Input
-  alias BB.Estimator.ObjectDetection.Image
   alias BB.Inference.Description
   alias BB.Inference.Description.Tensor
+  alias BB.Inference.Image
   alias BB.Inference.Quantisation
   alias BB.Message.Vision.Detections.Detection
 
@@ -63,8 +63,8 @@ defmodule BB.Estimator.Yolo.YoloX do
   end
 
   @impl BB.Inference.ModelCodec
-  def fit(%Description{inputs: [input], outputs: [output]}, opts) do
-    with {:ok, spec} <- Image.spec(input, opts),
+  def fit(%Description{inputs: [input], outputs: [output]} = description, opts) do
+    with {:ok, spec} <- Image.spec(description, input, opts),
          {:ok, classes} <- output_layout(output, spec) do
       {:ok, %{spec: spec, output: output, classes: classes, grid: grid(spec.width, spec.height)}}
     end

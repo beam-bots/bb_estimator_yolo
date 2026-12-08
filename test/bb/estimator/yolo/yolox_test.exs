@@ -12,6 +12,7 @@ defmodule BB.Estimator.Yolo.YoloXTest do
   alias BB.Inference.Description
   alias BB.Inference.Description.Tensor
   alias BB.Inference.Quantisation
+  alias BB.Inference.Test.ScriptedRuntime
   alias BB.Message.Camera.Frame
 
   describe "Megvii's YOLOX-nano, on OpenCV" do
@@ -117,7 +118,7 @@ defmodule BB.Estimator.Yolo.YoloXTest do
 
   defp fit(description) do
     {:ok, opts} = Spark.Options.validate([], YoloX.options_schema())
-    YoloX.fit(description, opts)
+    YoloX.fit(%{description | runtime: ScriptedRuntime}, opts)
   end
 
   defp description(input_shape, output_shape, type \\ {:f, 32}, quantisation \\ nil) do
