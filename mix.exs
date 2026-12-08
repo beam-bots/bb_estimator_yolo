@@ -9,7 +9,7 @@ defmodule BB.Estimator.Yolo.MixProject do
   BB.Inference model codecs for YOLO-family object detectors, for use with bb_estimator_object_detection.
   """
 
-  @version "0.1.0"
+  @version "0.1.1"
 
   def project do
     [
